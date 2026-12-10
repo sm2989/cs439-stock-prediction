@@ -18,5 +18,23 @@ Historical daily trading data is downloaded automatically from Yahoo Finance usi
 - Amazon (AMZN)
 - Microsoft (MSFT)
 - SPFR S&P 500 ETF (SPY)
-- Start Date: ,2025
-- End date: ,2026
+- Start Date: December 1, 2025
+- End date: December 9, 2026
+
+Attributes include symbol, date, open, close, high, low, and volume.
+
+## 3. Installation
+
+Install the required libraries:
+'''bash
+pip install pandas numpy matplotlib scikit-learn yfinance sqlalchemy psycopg2-binary
+```
+
+## 4. How to Run
+Run these in order from the main project folder:
+'''bash
+python src/01_load_db.py
+python src/02_preprocess.py
+python src/03_eda.py
+python src/04_models.py
+```
