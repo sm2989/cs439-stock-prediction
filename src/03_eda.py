@@ -66,10 +66,13 @@ def plot_closing_prices(df: pd.DataFrame) -> None:
 
 
 def plot_daily_return_histograms(df: pd.DataFrame) -> None:
+    # 2 row by 2 column grid of subplots (4 panels total, one per stock)
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+    # flatten the 2x2 matrix of axes into a 1d array of length 4 so we can loop with idx 0..3
     axes = axes.flatten()
-
+    # iterate through each symbol along with its subplot index 
     for idx, symbol in enumerate(SYMBOLS):
+        # filter the full df fdonw to rows belonging to curr symbol 
         sub = df[df["symbol"] == symbol]
         axes[idx].hist(sub["daily_return"] * 100, bins=25, color="#2ca02c", edgecolor="black", alpha=0.75)
         axes[idx].axvline(0, color="red", linestyle="--", linewidth=1.2)
@@ -85,9 +88,10 @@ def plot_daily_return_histograms(df: pd.DataFrame) -> None:
 
 
 def plot_trading_volume(df: pd.DataFrame) -> None:
+    # 2x2 grid of line charts 
     fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharex=True)
     axes = axes.flatten()
-
+    # loop over each symbol and draw its daily sharevolume over time
     for idx, symbol in enumerate(SYMBOLS):
         sub = df[df["symbol"] == symbol]
         axes[idx].plot(sub["date"], sub["volume"] / 1e6, linewidth=1.2, color="#ff7f0e")
@@ -104,11 +108,13 @@ def plot_trading_volume(df: pd.DataFrame) -> None:
 
 
 def plot_correlation_heatmap(df: pd.DataFrame) -> None:
+    # define the exact list of 5 raw columns, 4 features and 1 target col 
     cols = [
         "open", "high", "low", "close", "volume",
         "daily_return", "daily_price_range", "open_to_close_change", "volume_change",
         "target",
     ]
+    # compute the 10x10 pearson correlation amtrix across all selected numeric columns
     corr = df[cols].corr()
 
     fig, ax = plt.subplots(figsize=(10, 8))
@@ -131,6 +137,7 @@ def plot_correlation_heatmap(df: pd.DataFrame) -> None:
 
 
 def plot_up_vs_down_days(df: pd.DataFrame) -> None:
+    # how many days each stock went up vs down or unchanged
     up_counts = [int((df[df["symbol"] == s]["target"] == 1).sum()) for s in SYMBOLS]
     down_counts = [int((df[df["symbol"] == s]["target"] == 0).sum()) for s in SYMBOLS]
 
@@ -158,12 +165,14 @@ def plot_up_vs_down_days(df: pd.DataFrame) -> None:
 
 
 if __name__ == "__main__":
+    # ensure both output dir exist
     os.makedirs(FIGURES_DIR, exist_ok=True)
     os.makedirs(TABLES_DIR, exist_ok=True)
 
-    df = pd.read_csv(INPUT_PATH)
-    df["date"] = pd.to_datetime(df["date"])
+    df = pd.read_csv(INPUT_PATH) # read the cleaned dataset 
+    df["date"] = pd.to_datetime(df["date"]) # convert string dates into dt objects
 
+    # generate summary tables and plots
     summary_table(df)
     plot_closing_prices(df)
     plot_daily_return_histograms(df)
