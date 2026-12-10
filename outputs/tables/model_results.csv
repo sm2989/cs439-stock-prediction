@@ -1,0 +1,33 @@
+Stock,Model,Feature Group,Best Params,Accuracy,Precision,Recall,F1
+AAPL,Baseline: Majority (1),None,-,0.4706,0.4706,1.0,0.64
+AAPL,Baseline: Persistence,None,-,0.4118,0.375,0.375,0.375
+AAPL,Logistic Regression,Group A (Raw),C=10,0.5882,0.56,0.5833,0.5714
+AAPL,Decision Tree,Group A (Raw),"depth=4, leaf=5, gini",0.4706,0.4706,1.0,0.64
+AAPL,Logistic Regression,Group B (Engineered),C=10,0.6078,0.5714,0.6667,0.6154
+AAPL,Decision Tree,Group B (Engineered),"depth=5, leaf=5, entropy",0.4706,0.4444,0.5,0.4706
+AAPL,Logistic Regression,Group C (Combined),C=10,0.6275,0.6316,0.5,0.5581
+AAPL,Decision Tree,Group C (Combined),"depth=4, leaf=10, entropy",0.4706,0.4706,1.0,0.64
+AMZN,Baseline: Majority (0),None,-,0.4902,0.0,0.0,0.0
+AMZN,Baseline: Persistence,None,-,0.451,0.4615,0.4615,0.4615
+AMZN,Logistic Regression,Group A (Raw),C=0.01,0.4902,0.0,0.0,0.0
+AMZN,Decision Tree,Group A (Raw),"depth=2, leaf=10, gini",0.5098,0.6,0.1154,0.1935
+AMZN,Logistic Regression,Group B (Engineered),C=0.01,0.4902,0.0,0.0,0.0
+AMZN,Decision Tree,Group B (Engineered),"depth=2, leaf=20, gini",0.4118,0.4,0.3077,0.3478
+AMZN,Logistic Regression,Group C (Combined),C=0.01,0.4902,0.0,0.0,0.0
+AMZN,Decision Tree,Group C (Combined),"depth=2, leaf=5, gini",0.5882,0.6316,0.4615,0.5333
+MSFT,Baseline: Majority (0),None,-,0.5098,0.0,0.0,0.0
+MSFT,Baseline: Persistence,None,-,0.4118,0.4,0.4,0.4
+MSFT,Logistic Regression,Group A (Raw),C=10,0.451,0.4211,0.32,0.3636
+MSFT,Decision Tree,Group A (Raw),"depth=3, leaf=20, gini",0.5294,0.5714,0.16,0.25
+MSFT,Logistic Regression,Group B (Engineered),C=10,0.549,0.5455,0.48,0.5106
+MSFT,Decision Tree,Group B (Engineered),"depth=3, leaf=5, gini",0.5098,0.5,0.12,0.1935
+MSFT,Logistic Regression,Group C (Combined),C=10,0.5686,0.5455,0.72,0.6207
+MSFT,Decision Tree,Group C (Combined),"depth=3, leaf=5, gini",0.5098,0.5,0.08,0.1379
+SPY,Baseline: Majority (1),None,-,0.451,0.451,1.0,0.6216
+SPY,Baseline: Persistence,None,-,0.5294,0.4783,0.4783,0.4783
+SPY,Logistic Regression,Group A (Raw),C=0.01,0.451,0.451,1.0,0.6216
+SPY,Decision Tree,Group A (Raw),"depth=2, leaf=10, gini",0.5098,0.4688,0.6522,0.5455
+SPY,Logistic Regression,Group B (Engineered),C=0.01,0.451,0.451,1.0,0.6216
+SPY,Decision Tree,Group B (Engineered),"depth=2, leaf=5, gini",0.4902,0.4667,0.913,0.6176
+SPY,Logistic Regression,Group C (Combined),C=0.01,0.451,0.451,1.0,0.6216
+SPY,Decision Tree,Group C (Combined),"depth=5, leaf=5, gini",0.5686,0.5238,0.4783,0.5
