@@ -62,9 +62,9 @@ included in the original repository.
 
 ## Limitations
 
-The project uses about one year of data and does not include news or economic events. A one-row gap at training and validation boundaries is recommended because the target uses the next day's price. The confusion matrices compare models using test F1-scores. 
+The project uses about one year of data and does not include news or economic events. A one-row gap at training and validation boundaries is recommended because the target uses the next day's price. The confusion matrices compare models using test F1-scores. In addition, predicting if a stock will increase or decrease does not guarantee a profitable investment for traders.
+
 
 ## Data Source
-
 Yahoo Finance: https://finance.yahoo.com/
 
